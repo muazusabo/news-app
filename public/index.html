@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PULSE — Global News & Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --text: #0a0a0a;
+      --card: #ffffff;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --muted: #737373;
+      --border: #e5e5e5;
+      --shadow: rgba(0,0,0,0.08);
+      --hero-gradient: linear-gradient(135deg, #1e1e1e 0%, #3a3a3a 100%);
+    }
+    [data-theme="dark"] {
+      --bg: #0f0f0f;
+      --text: #fafafa;
+      --card: #1a1a1a;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --muted: #a3a3a3;
+      --border: #262626;
+      --shadow: rgba(0,0,0,0.4);
+      --hero-gradient: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Work Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                  color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, var(--accent) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--accent) 0%, transparent 50%);
+      opacity: 0.03;
+      z-index: 0;
+      pointer-events: none;
+      animation: pulse 15s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.03; }
+      50% { opacity: 0.05; }
+    }
+    
+    header {
+      background: var(--hero-gradient);
+      color: white;
+      padding: 2rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px var(--shadow);
+      border-bottom: 3px solid var(--accent);
+      animation: slideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    
+    h1 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+    
+    .tagline {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      font-weight: 300;
+    }
+    
+    .header-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .theme-toggle, .refresh-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 0.65rem 1.4rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+    
+    .theme-toggle:hover, .refresh-btn:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.95);
+    }
+    
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 5%;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 4rem;
+      box-shadow: 0 10px 40px var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), #f59e0b, var(--accent));
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    .hero-content {
+      padding: 3.5rem;
+    }
+    
+    .category-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero h2 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 3rem;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    
+    .hero-desc {
+      font-size: 1.2rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    
+    .hero-source {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    .hero-time {
+      color: var(--muted);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+    }
+
+    .section-header h3 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .category-filter {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+      cursor: pointer;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(4) { animation-delay: 0.25s; }
+    .card:nth-child(5) { animation-delay: 0.3s; }
+    .card:nth-child(6) { animation-delay: 0.35s; }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent, var(--accent));
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px var(--shadow);
+    }
+
+    .card:hover::before {
+      opacity: 0.03;
+    }
+    
+    .card-img {
+      height: 220px;
+      background: linear-gradient(135deg, #404040, #1a1a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 0.85rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card:hover .card-img img {
+      transform: scale(1.08);
+    }
+    
+    .card-body {
+      padding: 1.8rem;
+    }
+
+    .card-category {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    
+    .card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+
+    .card:hover h3 {
+      color: var(--accent);
+    }
+    
+    .card-excerpt {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-source {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-time {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 6rem 2rem;
+      animation: fadeIn 0.6s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .error {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--accent);
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 2rem auto;
+      max-width: 600px;
+    }
+
+    .error-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .error-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 3rem 5%;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      max-width: 800px;
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Crimson Pro', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .tagline { font-size: 0.75rem; }
+      .hero h2 { font-size: 2rem; }
+      .hero-content { padding: 2rem; }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .stats-bar {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .header-controls {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .category-filter {
+        justify-content: center;
+      }
+    }
+
+    .read-more-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.5rem;
+      background: var(--accent);
+      color: white;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .read-more-btn:hover {
+      background: var(--accent-hover);
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <h1>PULSE</h1>
+        <div class="tagline">Global News & Analysis</div>
+      </div>
+      <div class="header-controls">
+        <button class="refresh-btn" id="refresh-btn">↻ Refresh</button>
+        <button class="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats-bar" id="stats-bar" style="display:none;">
+      <div class="stat">
+        <div class="stat-number" id="article-count">0</div>
+        <div class="stat-label">Articles</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="source-count">0</div>
+        <div class="stat-label">Sources</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="update-time">—</div>
+        <div class="stat-label">Last Updated</div>
+      </div>
+    </div>
+
+    <section class="hero" id="top-story" style="display:none;">
+      <div class="hero-content">
+        <span class="category-badge" id="hero-category">BREAKING</span>
+        <h2 id="hero-title">Loading top story...</h2>
+        <p class="hero-desc" id="hero-desc"></p>
+        <div class="hero-meta">
+          <span class="hero-source" id="hero-source"></span>
+          <span class="hero-time" id="hero-time"></span>
+        </div>
+        <a href="#" class="read-more-btn" id="hero-link" target="_blank" rel="noopener">Read Full Article →</a>
+      </div>
+    </section>
+
+    <div class="section-header" style="display:none;" id="section-header">
+      <h3>Latest Headlines</h3>
+      <div class="category-filter" id="category-filter">
+        <button class="filter-btn active" data-category="general">All</button>
+        <button class="filter-btn" data-category="business">Business</button>
+        <button class="filter-btn" data-category="technology">Technology</button>
+        <button class="filter-btn" data-category="science">Science</button>
+        <button class="filter-btn" data-category="sports">Sports</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Fetching latest headlines...</div>
+    </div>
+    
+    <div class="error" id="error" style="display:none;">
+      <div class="error-icon">⚠️</div>
+      <div class="error-text"></div>
+    </div>
+
+    <div class="grid" id="news-grid"></div>
+  </main>
+
+  <footer>
+    <p><strong>PULSE</strong> — Powered by NewsAPI</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top:1rem; font-size:0.85rem;">© 2026 All rights reserved</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const body = document.body;
+    const loading = document.getElementById('loading');
+    const errorDiv = document.getElementById('error');
+    const grid = document.getElementById('news-grid');
+    const topStory = document.getElementById('top-story');
+    const sectionHeader = document.getElementById('section-header');
+    const statsBar = document.getElementById('stats-bar');
+
+    let allArticles = [];
+    let currentCategory = 'general';
+
+    // Theme management
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    if (savedTheme === 'dark') {
+      body.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = '☀️ Light';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = body.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        body.removeAttribute('data-theme');
+        themeToggle.textContent = '🌙 Dark';
+        localStorage.setItem('theme', 'light');
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀️ Light';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // Category filtering
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('filter-btn')) {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        currentCategory = e.target.dataset.category;
+        fetchNews();
+      }
+    });
+
+    // Fetch news from backend
+    async function fetchNews() {
+      loading.style.display = 'block';
+      errorDiv.style.display = 'none';
+      topStory.style.display = 'none';
+      sectionHeader.style.display = 'none';
+      statsBar.style.display = 'none';
+      grid.innerHTML = '';
+
+      try {
+        const response = await fetch(`http://localhost:5050/news?category=${currentCategory}&country=us`);
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log("API response:", data);
+
+        if (data.status === "error") {
+          throw new Error(data.message || "Failed to fetch news");
+        }
+
+        const articles = data.articles || [];
+        
+        if (articles.length === 0) {
+          throw new Error('No articles returned from NewsAPI');
+        }
+
+        allArticles = articles;
+        
+        // Update stats
+        const sources = new Set(articles.map(a => a.source?.name).filter(Boolean));
+        document.getElementById('article-count').textContent = articles.length;
+        document.getElementById('source-count').textContent = sources.size;
+        document.getElementById('update-time').textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        statsBar.style.display = 'flex';
+
+        // Show hero story
+        const top = articles[0];
+        document.getElementById('hero-category').textContent = (currentCategory || 'NEWS').toUpperCase();
+        document.getElementById('hero-title').textContent = top.title || 'Untitled';
+        document.getElementById('hero-desc').textContent = top.description || top.content || 'No description available';
+        document.getElementById('hero-source').textContent = top.source?.name || 'Unknown Source';
+        document.getElementById('hero-time').textContent = formatTime(top.publishedAt);
+        
+        const heroLink = document.getElementById('hero-link');
+        if (top.url) {
+          heroLink.href = top.url;
+          heroLink.style.display = 'inline-block';
+        } else {
+          heroLink.style.display = 'none';
+        }
+
+        topStory.style.display = 'block';
+        sectionHeader.style.display = 'flex';
+        
+        loading.style.display = 'none';
+        renderArticles();
+
+      } catch (err) {
+        console.error('Error fetching news:', err);
+        loading.style.display = 'none';
+        errorDiv.querySelector('.error-text').textContent = 
+          `Unable to load news: ${err.message}. Make sure the server is running on port 5050.`;
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    function renderArticles() {
+      const filtered = allArticles.slice(1); // Skip the first article (hero)
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding:3rem; color:var(--muted);">No articles available</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((article, idx) => `
+        <article class="card" style="animation-delay: ${idx * 0.05}s;" onclick="window.open('${article.url || '#'}', '_blank')">
+          <div class="card-img">
+            ${article.urlToImage ? `<img src="${article.urlToImage}" alt="${article.title}" onerror="this.parentElement.innerHTML='No Image Available'" />` : 'No Image Available'}
+          </div>
+          <div class="card-body">
+            <div class="card-category">${currentCategory.toUpperCase()}</div>
+            <h3>${article.title || 'Untitled'}</h3>
+            <p class="card-excerpt">${article.description || article.content || 'No description available'}</p>
+            <div class="card-footer">
+              <span class="card-source">${article.source?.name || 'Unknown'}</span>
+              <span class="card-time">${formatTime(article.publishedAt)}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function formatTime(dateStr) {
+      if (!dateStr) return 'Just now';
+      const date = new Date(dateStr);
+      const now = new Date();
+      const diffMs = now - date;
+      const diffHrs = Math.floor(diffMs / (1000 * 60 * 60));
+      
+      if (diffHrs < 1) return 'Just now';
+      if (diffHrs < 24) return `${diffHrs}h ago`;
+      
+      return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    // Refresh functionality
+    refreshBtn.addEventListener('click', () => {
+      refreshBtn.textContent = '⟳ Refreshing...';
+      refreshBtn.disabled = true;
+      fetchNews().finally(() => {
+        refreshBtn.textContent = '↻ Refresh';
+        refreshBtn.disabled = false;
+      });
+    });
+
+    // Initial load
+    fetchNews();
+  </script>
+</body>
+</html>

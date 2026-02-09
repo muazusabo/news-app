@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — PULSE News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --text: #0a0a0a;
+      --card: #ffffff;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --muted: #737373;
+      --border: #e5e5e5;
+      --shadow: rgba(0,0,0,0.08);
+      --hero-gradient: linear-gradient(135deg, #1e1e1e 0%, #3a3a3a 100%);
+    }
+    [data-theme="dark"] {
+      --bg: #0f0f0f;
+      --text: #fafafa;
+      --card: #1a1a1a;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --muted: #a3a3a3;
+      --border: #262626;
+      --shadow: rgba(0,0,0,0.4);
+      --hero-gradient: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Work Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                  color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, var(--accent) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--accent) 0%, transparent 50%);
+      opacity: 0.03;
+      z-index: 0;
+      pointer-events: none;
+      animation: pulse 15s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.03; }
+      50% { opacity: 0.05; }
+    }
+    
+    header {
+      background: var(--hero-gradient);
+      color: white;
+      padding: 2rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px var(--shadow);
+      border-bottom: 3px solid var(--accent);
+      animation: slideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    
+    h1 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+    
+    .tagline {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      font-weight: 300;
+    }
+    
+    .header-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .theme-toggle, .back-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 0.65rem 1.4rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .theme-toggle:hover, .back-btn:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+    
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 5%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero {
+      text-align: center;
+      padding: 4rem 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-hero h2 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .page-hero p {
+      font-size: 1.3rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .content-section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 3.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 20px var(--shadow);
+      border: 1px solid var(--border);
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+    }
+
+    .content-section h3 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+
+    .content-section p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .content-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .content-section li {
+      font-size: 1.05rem;
+      padding: 0.8rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .content-section li:before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .team-member {
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: transform 0.3s;
+    }
+
+    .team-member:hover {
+      transform: translateY(-5px);
+    }
+
+    .team-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #f59e0b);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .team-member h4 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-role {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .team-bio {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .stats-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+
+    .stat-number {
+      font-family: 'Crimson Pro', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 3rem 5%;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .page-hero h2 { font-size: 2.5rem; }
+      .content-section { padding: 2rem; }
+      .header-controls {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <h1>PULSE</h1>
+        <div class="tagline">Global News & Analysis</div>
+      </div>
+      <div class="header-controls">
+        <a href="/" class="back-btn">← Back to News</a>
+        <button class="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <h2>About PULSE</h2>
+      <p>Your trusted source for global news and real-time analysis</p>
+    </div>
+
+    <div class="stats-showcase">
+      <div class="stat-box">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Live Coverage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">News Sources</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Daily Readers</div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h3>Our Mission</h3>
+      <p>
+        At PULSE, we believe that staying informed shouldn't be overwhelming. We're dedicated to delivering 
+        the world's most important stories with clarity, speed, and integrity. Our platform aggregates news 
+        from trusted sources worldwide, giving you a comprehensive view of current events without the noise.
+      </p>
+      <p>
+        We combine cutting-edge technology with journalistic standards to curate content that matters. 
+        Whether you're interested in technology, business, science, sports, or world affairs, PULSE keeps 
+        you connected to the stories shaping our world.
+      </p>
+    </div>
+
+    <div class="content-section">
+      <h3>What We Offer</h3>
+      <ul>
+        <li><strong>Real-Time Updates:</strong> Get the latest headlines as they break, updated every minute</li>
+        <li><strong>Multi-Category Coverage:</strong> Explore news across business, technology, science, sports, and more</li>
+        <li><strong>Trusted Sources:</strong> We aggregate from reputable news organizations worldwide</li>
+        <li><strong>Clean Interface:</strong> Beautiful, distraction-free reading experience</li>
+        <li><strong>Mobile Optimized:</strong> Stay informed on any device, anywhere</li>
+        <li><strong>Dark Mode:</strong> Comfortable reading day or night</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h3>Our Values</h3>
+      <p><strong>Accuracy:</strong> We source news from verified, credible publications and maintain strict quality standards.</p>
+      <p><strong>Transparency:</strong> Every article links back to its original source, ensuring full attribution and context.</p>
+      <p><strong>Speed:</strong> Breaking news matters. Our platform updates in real-time to keep you ahead of the curve.</p>
+      <p><strong>Accessibility:</strong> News should be available to everyone. PULSE is free and accessible across all devices.</p>
+    </div>
+
+    <div class="content-section">
+      <h3>Our Team</h3>
+      <p>PULSE is built by a passionate team of developers, designers, and news enthusiasts committed to reimagining how people consume information in the digital age.</p>
+      
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="team-avatar">JS</div>
+          <h4>John Smith</h4>
+          <div class="team-role">Founder & CEO</div>
+          <p class="team-bio">Former journalist with 15 years of experience in digital media and news aggregation.</p>
+        </div>
+        
+        <div class="team-member">
+          <div class="team-avatar">SK</div>
+          <h4>Sarah Kim</h4>
+          <div class="team-role">Head of Engineering</div>
+          <p class="team-bio">Tech innovator specializing in real-time data systems and API integration.</p>
+        </div>
+        
+        <div class="team-member">
+          <div class="team-avatar">MP</div>
+          <h4>Michael Patel</h4>
+          <div class="team-role">Lead Designer</div>
+          <p class="team-bio">Award-winning UI/UX designer focused on creating intuitive news experiences.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h3>Technology</h3>
+      <p>
+        PULSE is powered by NewsAPI, one of the most comprehensive news aggregation services available. 
+        Our platform processes thousands of articles daily, using intelligent algorithms to surface the 
+        most relevant and timely content for our readers.
+      </p>
+      <p>
+        Built with modern web technologies including Node.js and Express, PULSE delivers lightning-fast 
+        performance and seamless user experience across all devices.
+      </p>
+    </div>
+
+    <div class="content-section">
+      <h3>Get Involved</h3>
+      <p>
+        We're always looking to improve and expand PULSE. Whether you're a developer, journalist, or 
+        news enthusiast, we'd love to hear from you. Visit our <a href="/contact.html" style="color: var(--accent); text-decoration: underline;">Contact page</a> 
+        to get in touch, or follow us on social media for the latest updates.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>PULSE</strong> — Powered by NewsAPI</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <p style="margin-top:1rem; font-size:0.85rem;">© 2026 PULSE News. All rights reserved</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const body = document.body;
+
+    // Theme management
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    if (savedTheme === 'dark') {
+      body.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = '☀️ Light';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = body.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        body.removeAttribute('data-theme');
+        themeToggle.textContent = '🌙 Dark';
+        localStorage.setItem('theme', 'light');
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀️ Light';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  </script>
+</body>
+</html>
